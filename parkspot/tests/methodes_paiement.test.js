@@ -2,7 +2,7 @@
 // methodes_paiement_tests.js — Tests automatisés de la US 1
 // Outil intégré de Node : aucun npm.
 // Lancer depuis le dossier parkspot :
-//   node --test tests/us1/methodes_paiement_tests.js
+//   node --test tests/methodes_paiement.test.js
 // =============================================================
 
 const test = require("node:test");
@@ -18,10 +18,10 @@ const {
     validerType,
     methodeExiste,
     validerNouvelleMethode
-} = require(path.join(__dirname, "..", "..", "js", "methodes_validation.js"));
+} = require(path.join(__dirname, "..", "js", "methodes_validation.js"));
 
 function chargerJeu(nom) {
-    const fichier = path.join(__dirname, "..", "..", "data", nom + ".json");
+    const fichier = path.join(__dirname, "..", "data", nom + ".json");
     return JSON.parse(fs.readFileSync(fichier, "utf8"));
 }
 
