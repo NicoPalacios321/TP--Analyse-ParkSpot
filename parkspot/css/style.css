@@ -432,7 +432,7 @@ vehicules-entete {
   }
 
   .vehicules-carte {
-    min-height: 340px;
+    min-height: 540px;
   }
 
   #boutons-simulation {
@@ -442,7 +442,7 @@ vehicules-entete {
   #boutons-simulation button {
     width: 100%;
   }
-}
+
 
 .zone-vehicules:has(.liste-vehicules:empty) {
     grid-template-columns: 1fr;
@@ -526,5 +526,51 @@ body > header.entete .logo {
   body > nav.menu-principal ul { align-self: stretch; gap: .1rem; transform: translateX(-8px); }
   body > nav.menu-principal li { flex: 0 1 auto; }
   body > nav.menu-principal ul a { padding: .65rem .3rem; font-size: .82rem; text-align: center; white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* Ajustements finaux propres à vehicules.html après la fusion */
+body.vehicules-page {
+  background: var(--fond);
+}
+
+body.vehicules-page > nav.menu-principal {
+  display: flex;
+}
+
+body.vehicules-page > header.entete.vehicules-entete,
+body.vehicules-page .vehicules-navigation,
+body.vehicules-page .vehicules-logo {
+  display: none;
+}
+
+body.vehicules-page .vehicules-principal {
+  width: min(1180px, calc(100% - 32px));
+  margin: 32px auto 48px;
+  text-align: center;
+}
+
+body.vehicules-page .vehicules-en-tete {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+body.vehicules-page .vehicules-fil {
+  text-align: center;
+}
+
+body.vehicules-page #boutons-simulation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  margin: 18px auto 24px;
+}
+
+body.vehicules-page #boutons-simulation button {
+  min-width: 210px;
 }
 
