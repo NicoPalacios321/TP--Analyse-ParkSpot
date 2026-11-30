@@ -1,8 +1,8 @@
 (() => {
   "use strict";
 
-  const notification = document.querySelector("#notification");
-  const liste = document.querySelector("#liste-vehicules");
+  const notification = typeof document !== "undefined" ? document.querySelector("#notification") : null;
+  const liste = typeof document !== "undefined" ? document.querySelector("#liste-vehicules") : null;
 
   function afficherNotification(message) {
     if (typeof window.afficherNotification === "function") {
@@ -146,9 +146,12 @@
     }
 
     if (!utilisateur) {
+      afficherUtilisateurConnecte(null);
       afficherNotification("Vous devez être connecté comme locataire pour consulter vos véhicules.");
       return;
     }
+
+    afficherUtilisateurConnecte(utilisateur);
 
     try {
       const donnees = await chargerDonneesLocales();
@@ -170,10 +173,23 @@
       afficherNotification(`${vehicules.length} véhicule(s) stationné(s) trouvé(s).`);
       afficherListe(vehicules);
       afficherCarte(vehicules);
+      afficherUtilisateurConnecte(utilisateur);
     } catch (erreur) {
       afficherNotification("Une erreur est survenue lors du chargement des véhicules.");
       console.error(erreur);
     }
+  }
+
+  function afficherUtilisateurConnecte(utilisateur) {
+    const libelle = document.querySelector(".vehicules-fil");
+    if (!libelle) return;
+
+    if (utilisateur?.nom) {
+      libelle.textContent = `Tableau de bord de ${utilisateur.nom}`;
+      return;
+    }
+
+    libelle.textContent = "Tableau de bord";
   }
 
   async function simulerConnexion(nomJeu) {
@@ -226,8 +242,41 @@
     titre.insertAdjacentElement("afterend", conteneur);
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    ajouterBoutonsSimulation();
-    initialiser();
-  });
+  function utilisateurPeutVoirVehicules(utilisateur) {
+    return Boolean(utilisateur && utilisateur.role === "locataire");
+  }
+
+  function vehiculesDuLocataire(donnees, utilisateur, dateDuJour) {
+    if (!utilisateurPeutVoirVehicules(utilisateur) || !donnees) return [];
+
+    const dateReference = dateDuJour || donnees.dateDuJour;
+    return (donnees.vehicules || []).filter((vehicule) =>
+      vehicule.idLocataire === utilisateur.id &&
+      stationnementActif(vehicule, dateReference)
+    );
+  }
+
+  const apiVehicules = {
+    utilisateurPeutVoirVehicules,
+    stationnementActif,
+    vehiculesDuLocataire,
+    lireUtilisateurConnecte,
+    lireDonneesLocales,
+    afficherUtilisateurConnecte
+  };
+
+  if (typeof window !== "undefined") {
+    window.ParkSpotVehicules = apiVehicules;
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = apiVehicules;
+  }
+
+  if (typeof document !== "undefined") {
+    document.addEventListener("DOMContentLoaded", () => {
+      ajouterBoutonsSimulation();
+      initialiser();
+    });
+  }
 })();
