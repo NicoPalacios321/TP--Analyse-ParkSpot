@@ -21,6 +21,10 @@
     return new Intl.NumberFormat("fr-CA", { style: "currency", currency: "CAD" }).format(montant);
   }
 
+  function cleMethodePaiement() {
+    return `parkspot-methode-paiement:${donnees.nomJeu || ParkSpotDonnees.jeuActif()}:${locataireId}`;
+  }
+
   function minimumReservation() {
     const instantMinimum = Date.now() + 2 * 60 * 60 * 1000;
     const date = new Date(instantMinimum);
@@ -101,7 +105,7 @@
       (stationnements || []).forEach((place) => {
         const adresse = place.adresse && place.adresse.trim() ? place.adresse : "Adresse non renseignée";
         const disponibilite = place.reserve ? "Réservé" : "Libre";
-        const action = place.reserve ? "" : `<br><a class="button" href="stationnement.html?stationnement=${encodeURIComponent(place.id)}">Réserver</a>`;
+        const action = place.reserve ? "" : `<br><a class="button" data-reserver-carte="${echapper(place.id)}" href="stationnement.html?stationnement=${encodeURIComponent(place.id)}">Réserver</a>`;
         ajouterPoint(place, "stationnement", `<strong>Stationnement ${echapper(place.id)}</strong><br>${echapper(adresse)}<br>${disponibilite} · ${argent(Number(place.prixHoraire))} / heure${action}`);
       });
     }
@@ -272,12 +276,23 @@
         return `<option value="${echapper(m.id)}">${echapper(type)} •••• ${echapper(quatreChiffres)} — solde ${argent(Number(m.solde))}</option>`;
       }).join("")
       : '<option value="">Aucune méthode de paiement</option>';
+    const methodeSauvegardee = localStorage.getItem(cleMethodePaiement());
+    if (methodes.some((m) => m.id === methodeSauvegardee)) selectMethode.value = methodeSauvegardee;
     selectMethode.disabled = !methodes.length;
     afficherStationnements();
   }
 
   function afficherStationnements() {
     const stationnements = donnees.stationnements || [];
+    const liste = $("liste-stationnements");
+    // Conserver la liste actionnable pour les intégrations qui n'utilisent pas la carte.
+    if (liste) {
+      liste.innerHTML = stationnements.map((place) => `<article><strong>${echapper(place.adresse || "Adresse non renseignée")}</strong> · ${argent(Number(place.prixHoraire))} / heure${place.reserve ? " · Réservé" : ""} <button type="button" data-reserver="${echapper(place.id)}">Réserver</button></article>`).join("");
+      liste.addEventListener("click", (event) => {
+        const bouton = event.target.closest("[data-reserver]");
+        if (bouton) confirmerReservation(bouton.dataset.reserver);
+      });
+    }
     $("compte-stationnements").textContent = `${stationnements.length} résultat${stationnements.length > 1 ? "s" : ""}`;
     afficherFormulaireReservation();
     afficherCarte("carte-stationnements", stationnements, donnees.reservations || [], "erreur-carte-stationnements");
@@ -334,7 +349,8 @@
       dateReservation.focus();
       return;
     }
-    const heures = Number($("heures-reservation").value);
+    const heuresParStationnement = $(`heures-${place.id}`);
+    const heures = Number(heuresParStationnement && heuresParStationnement.value ? heuresParStationnement.value : $("heures-reservation").value);
     const prix = Math.round(Number(place.prixHoraire) * heures * 100) / 100;
     const methode = donnees.methodesPaiement.find((m) => m.id === selectMethode.value && m.idUtilisateur === locataireId);
     if (!methode) {
@@ -410,8 +426,17 @@
     event.preventDefault();
     confirmerReservation(stationnementSelectionneId);
   });
+  const carteStationnements = $("carte-stationnements");
+  if (carteStationnements) carteStationnements.addEventListener("click", (event) => {
+    const bouton = event.target.closest("[data-reserver-carte]");
+    if (bouton) confirmerReservation(bouton.dataset.reserverCarte);
+  });
   selectLocataire.addEventListener("change", () => { facture.hidden = true; annonce.hidden = true; choisirLocataire(selectLocataire.value); });
-  selectMethode.addEventListener("change", () => { facture.hidden = true; annonce.hidden = true; });
+  selectMethode.addEventListener("change", () => {
+    facture.hidden = true;
+    annonce.hidden = true;
+    if (selectMethode.value) localStorage.setItem(cleMethodePaiement(), selectMethode.value);
+  });
   selectJeu.value = ParkSpotDonnees.jeuDepuisUrl();
   selectJeu.addEventListener("change", () => {
     locataireId = "";

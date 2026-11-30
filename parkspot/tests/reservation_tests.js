@@ -353,11 +353,11 @@ test("confirme le paiement, affiche la facture et intègre la réservation à Me
 });
 
 test("le bouton d'annulation est rouge et son état désactivé est visible", () => {
-  const html = fs.readFileSync(path.join(racine, "reservations.html"), "utf8");
-  assert.match(html, /#annuler-reservation\s*\{[^}]*background:\s*#b42318/i);
-  assert.match(html, /#annuler-reservation:disabled[\s\S]*background:\s*#b42318/i);
-  assert.match(html, /#annuler-reservation:disabled[\s\S]*opacity:\s*\.45/i);
-  assert.match(html, /#annuler-reservation:disabled[\s\S]*cursor:\s*not-allowed/i);
+  const css = fs.readFileSync(path.join(racine, "css", "style.css"), "utf8");
+  assert.match(css, /#annuler-reservation\s*\{[^}]*background:\s*#b42318/i);
+  assert.match(css, /#annuler-reservation:disabled[\s\S]*background:\s*#b42318/i);
+  assert.match(css, /#annuler-reservation:disabled[\s\S]*opacity:\s*\.45/i);
+  assert.match(css, /#annuler-reservation:disabled[\s\S]*cursor:\s*not-allowed/i);
 });
 
 test("exige une date avant de créer une réservation dans le jeu limites", async () => {

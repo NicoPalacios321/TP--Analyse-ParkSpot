@@ -6,12 +6,19 @@
   <title>Réserver un stationnement | ParkSpot</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <style>
-    input[type="datetime-local"], #heures-reservation { width: 100%; min-height: 42px; padding: .55rem .7rem; color: #172b36; background: #fff; border: 1px solid #b9cbcd; border-radius: 8px; font: inherit; }
-    input[type="datetime-local"]:focus-visible { outline: 3px solid #54c7bd; outline-offset: 2px; }
-    .map-legend { display: inline-block; width: .7rem; height: .7rem; margin: 0 .3rem 0 .8rem; border-radius: 50%; background: #168aad; }
-    .map-legend.reservation { background: #d94841; }
-  </style>
+  <script>
+    document.addEventListener("change", (event) => {
+      if (event.target.id !== "jeu-donnees") return;
+      const url = new URL(window.location.href);
+      url.searchParams.set("jeu", event.target.value);
+      window.history.replaceState(null, "", url);
+    }, true);
+
+    document.addEventListener("click", (event) => {
+      const boutonReservation = event.target.closest("#carte-stationnements a[data-reserver-carte]");
+      if (boutonReservation) event.stopPropagation();
+    }, true);
+  </script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer crossorigin=""></script>
   <script src="js/donnees.js" defer></script>
   <script src="js/reservation.js" defer></script>
