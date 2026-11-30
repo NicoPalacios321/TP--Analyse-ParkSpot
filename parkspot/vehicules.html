@@ -7,22 +7,27 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <header class="entete">
-    <a class="logo" href="accueil.html">ParkSpot</a>
-    <nav>
-      <a class="actif" href="vehicules.html">Mes véhicules</a>
+<body class="vehicules-page">
+  <header class="entete vehicules-entete">
+    <a class="logo vehicules-logo" href="accueil.html">ParkSpot</a>
+    <nav class="vehicules-navigation" aria-label="Navigation principale">
+      <a class="actif vehicules-navigation-lien" href="vehicules.html">Mes véhicules</a>
     </nav>
   </header>
 
-  <main>
-    <h1>Mes véhicules stationnés</h1>
+  <main id="vehicules-principal" class="vehicules-principal">
+    <section class="vehicules-en-tete">
+      <div>
+        <p class="vehicules-fil">Tableau de bord</p>
+        <h1 id="vehicules-titre">Mes véhicules stationnés</h1>
+      </div>
+    </section>
 
-    <div id="notification" class="notification" role="status" aria-live="polite"></div>
+    <div id="notification" class="notification vehicules-notification" role="status" aria-live="polite"></div>
 
-    <section class="zone-vehicules">
+    <section id="zone-vehicules" class="zone-vehicules">
       <div id="liste-vehicules" class="liste-vehicules" aria-label="Liste des véhicules stationnés"></div>
-      <div id="carte" class="carte" aria-label="Carte des positions des véhicules"></div>
+      <div id="carte" class="vehicules-carte" aria-label="Carte des positions des véhicules"></div>
     </section>
   </main>
 

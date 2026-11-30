@@ -176,5 +176,58 @@
     }
   }
 
-  document.addEventListener("DOMContentLoaded", initialiser);
+  async function simulerConnexion(nomJeu) {
+    try {
+      const reponse = await fetch(`data/${nomJeu}.json`);
+      if (!reponse.ok) {
+        throw new Error(`Impossible de charger les données ${nomJeu} (${reponse.status}).`);
+      }
+
+      const donnees = await reponse.json();
+      const utilisateur = donnees.utilisateurs.find((personne) =>
+        personne.role === "locataire"
+      );
+
+      if (!utilisateur) {
+        throw new Error(`Aucun locataire trouvé dans les données ${nomJeu}.`);
+      }
+
+      localStorage.setItem("parkspot_donnees", JSON.stringify(donnees));
+      localStorage.setItem("parkspot_session", utilisateur.id);
+      location.reload();
+    } catch (erreur) {
+      afficherNotification(`La simulation de données ${nomJeu} n'a pas pu être chargée.`);
+      console.error(erreur);
+    }
+  }
+
+  function ajouterBoutonsSimulation() {
+    const titre = document.querySelector("main h1");
+    if (!titre) return;
+
+    const boutons = [
+      { id: "connexion-normale", texte: "Se connecter normalement", jeu: "normal" },
+      { id: "connexion-erreurs", texte: "Tester les données erronées", jeu: "erreurs" },
+      { id: "connexion-limites", texte: "Tester les données limites", jeu: "limites" }
+    ];
+
+    const conteneur = document.createElement("div");
+    conteneur.id = "boutons-simulation";
+
+    boutons.forEach(({ id, texte, jeu }) => {
+      const bouton = document.createElement("button");
+      bouton.type = "button";
+      bouton.id = id;
+      bouton.textContent = texte;
+      bouton.addEventListener("click", () => simulerConnexion(jeu));
+      conteneur.append(bouton);
+    });
+
+    titre.insertAdjacentElement("afterend", conteneur);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    ajouterBoutonsSimulation();
+    initialiser();
+  });
 })();
