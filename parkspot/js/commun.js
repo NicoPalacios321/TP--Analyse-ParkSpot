@@ -10,6 +10,7 @@
 // Liens du menu : texte affiché et page visée
 const LIENS_MENU = [
     { texte: "Accueil", page: "accueil.html" },
+    { texte: "Réserver un stationnement", page: "stationnement.html" },
     { texte: "Mes méthodes", page: "methodes.html" },
     { texte: "Mes réservations", page: "reservations.html" },
     { texte: "Mes véhicules", page: "vehicules.html" },
@@ -34,6 +35,12 @@ function afficherMenu() {
     const nav = document.createElement("nav");
     nav.className = "menu-principal";
     nav.setAttribute("aria-label", "Menu principal");
+
+    const marque = document.createElement("a");
+    marque.className = "menu-logo";
+    marque.href = "accueil.html";
+    marque.textContent = "ParkSpot";
+    nav.appendChild(marque);
 
     const liste = document.createElement("ul");
 

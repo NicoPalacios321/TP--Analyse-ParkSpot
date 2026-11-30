@@ -1,11 +1,11 @@
 * { box-sizing: border-box; }
 :root {
-  --bleu: #1f4e79;
-  --bleu-fonce: #173b5c;
-  --fond: #eef3f7;
+  --bleu: #087e78;
+  --bleu-fonce: #066761;
+  --fond: #f3f7f7;
   --blanc: #ffffff;
-  --texte: #203040;
-  --bordure: #cbd6df;
+  --texte: #172b36;
+  --bordure: #b9cbcd;
   --erreur: #b42318;
   --succes: #18794e;
 }
@@ -204,6 +204,9 @@ input:focus, select:focus {
 .site-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem max(1.25rem, calc((100% - 1000px) / 2)); background: #fff; border-bottom: 1px solid #dce7e7; }
 .brand { color: #087e78; font-weight: 800; font-size: 1.3rem; text-decoration: none; }
 .site-header span { color: #526771; font-size: .94rem; }
+.site-header nav, body > header.entete nav { display: flex; flex-wrap: wrap; gap: .35rem; }
+.site-header nav a, body > header.entete nav a { display: inline-block; padding: .55rem .8rem; color: #087e78; border-radius: 8px; font-weight: 700; text-decoration: none; }
+.site-header nav a:hover, .site-header nav a:focus-visible, body > header.entete nav a:hover, body > header.entete nav a:focus-visible, body > header.entete nav a.actif { color: #fff; background: #087e78; }
 .page { width: min(100% - 2rem, 900px); margin: 2.5rem auto; }
 .intro { margin-bottom: 1.5rem; }
 h1, h2, h3, p { margin-top: 0; }
@@ -268,4 +271,89 @@ input[type="datetime-local"]:focus-visible { outline: 3px solid #54c7bd; outline
 .receipt .total { margin-top: .3rem; padding-top: .85rem; font-size: 1.1rem; font-weight: 800; }
 .receipt .total dt, .receipt .total dd { color: #087e78; }
 footer { padding: 1rem; color: #667981; text-align: center; font-size: .83rem; }
+
+/* Menu partagé, injecté par js/commun.js. La spécificité le garde cohérent
+   lorsque css/commun.css est chargé après cette feuille. */
+body > nav.menu-principal {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  z-index: 20;
+  margin: 0;
+  padding: 0 max(1rem, calc((100% - 1400px) / 2));
+  background: #087e78;
+  border-bottom: 1px solid #066761;
+}
+body > nav.menu-principal ul {
+  display: flex;
+  flex-wrap: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  gap: .1rem;
+  justify-content: center;
+  list-style: none;
+  transform: translateX(-12px);
+}
+body > nav.menu-principal li { flex: 0 1 auto; min-width: 0; }
+body > nav.menu-principal .menu-logo {
+  flex: 0 0 auto;
+  padding: .65rem .5rem .65rem 0;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+body > nav.menu-principal a {
+  display: block;
+  padding: .75rem .45rem;
+  color: #fff;
+  border-radius: 0;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .15s ease;
+  white-space: nowrap;
+}
+body > nav.menu-principal a:hover,
+body > nav.menu-principal a:focus-visible {
+  color: #fff;
+  background: #066761;
+}
+body > nav.menu-principal a.actif {
+  color: #087e78;
+  background: #fff;
+}
+body > header.entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem max(1.25rem, calc((100% - 1000px) / 2));
+  background: #fff;
+  border-bottom: 1px solid #dce7e7;
+}
+body > header.entete .logo {
+  color: #087e78;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+@media (max-width: 600px) {
+  body > nav.menu-principal { align-items: flex-start; flex-direction: column; gap: 0; padding: .4rem .5rem; }
+  body > nav.menu-principal .menu-logo { padding: .35rem .6rem; }
+  body > nav.menu-principal ul { align-self: stretch; gap: .05rem; justify-content: center; transform: translateX(-6px); }
+  body > nav.menu-principal li { flex: 0 1 auto; }
+  body > nav.menu-principal ul a { padding: .55rem .15rem; font-size: clamp(.55rem, 2.6vw, .78rem); text-align: center; white-space: normal; overflow-wrap: anywhere; }
+  .site-header nav, body > header.entete nav { width: 100%; }
+}
+@media (min-width: 601px) and (max-width: 1000px) {
+  body > nav.menu-principal { align-items: flex-start; flex-direction: column; gap: 0; }
+  body > nav.menu-principal ul { align-self: stretch; gap: .1rem; transform: translateX(-8px); }
+  body > nav.menu-principal li { flex: 0 1 auto; }
+  body > nav.menu-principal ul a { padding: .65rem .3rem; font-size: .82rem; text-align: center; white-space: normal; overflow-wrap: anywhere; }
+}
 
